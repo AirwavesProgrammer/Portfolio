@@ -1,0 +1,183 @@
+/* 1. Farben an einer Stelle */
+:root {
+    --text: #16202e;
+    --muted: #48566b;
+    --accent: #1d4ed8;
+    --bg: #f7f8fa;
+    --line: #dde2ea;
+}
+
+/* 2. Grundeinstellungen */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+}
+
+a {
+    color: var(--accent);
+}
+
+h1 {
+    font-size: clamp(32px, 6vw, 52px);
+    line-height: 1.15;
+    margin: 0;
+}
+
+h2 {
+    font-size: 32px;
+}
+
+.container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+section {
+    padding: 32px 0;
+}
+
+/* 3. Navigation und Kopfbereich */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.logo {
+    font-size: 20px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+}
+
+.nav-links a {
+    text-decoration: none;
+}
+
+header {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 72px 0;
+    max-width: 760px;
+}
+
+header p {
+    margin: 0;
+}
+
+.kicker {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.intro {
+    font-size: 19px;
+    color: var(--muted);
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.button {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.primary {
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid var(--accent);
+}
+
+.secondary {
+    color: var(--text);
+    border: 1px solid var(--text);
+}
+
+/* 4. Projektkarten */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.planned {
+    color: #596579;
+}
+
+.tech {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* 5. Zwei Spalten, auf dem Handy untereinander */
+.columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+}
+
+.columns>* {
+    flex: 1 1 320px;
+}
+
+/* 6. Formular */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-weight: 600;
+}
+
+input,
+textarea {
+    font: inherit;
+    padding: 10px 12px;
+    border: 1px solid #7b879a;
+    border-radius: 8px;
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio Sebastian Brendel</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="container">
+
+    <nav>
+      <strong class="logo">Sebastian Brendel</strong>
+      <div class="nav-links">
+        <a href="#projekte">Projekte</a>
+        <a href="#werdegang">Werdegang</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+    </nav>
+
+    <header>
+      <p class="kicker">Wirtschaftsinformatik · HS Merseburg</p>
+      <h1>Ich verbinde Prozesse mit Software, die sie einfacher macht.</h1>
+      <p class="intro">Student im 3. Semester mit Interesse an Webentwicklung, Schnittstellen, Automatisierung und KI.</p>
+      <div class="buttons">
+        <a class="button primary" href="#projekte">Projekte ansehen</a>
+        <a class="button secondary" href="#kontakt">Kontakt aufnehmen</a>
+      </div>
+    </header>
+
+    <section id="projekte">
+      <h2>Projekte</h2>
+      <div class="grid">
+        <article class="card">
+          <p class="status">In Arbeit</p>
+          <h3>Portfolio mit Automatisierung</h3>
+          <p>Diese Seite: Projekte aus GitHub laden, Kontaktanfragen per Workflow verarbeiten.</p>
+          <p class="tech">JavaScript · GitHub-API · n8n</p>
+        </article>
+        <article class="card">
+          <p class="status planned">Geplant</p>
+          <h3>Bewerbungs-Tracker</h3>
+          <p>Stellen, Fristen und geforderte Skills an einem Ort, mit KI-Auswertung der Anzeigen.</p>
+          <p class="tech">React · PostgreSQL · Docker</p>
+        </article>
+        <article class="card">
+          <p class="status planned">Geplant</p>
+          <h3>Vorlesungsassistent</h3>
+          <p>Lokale KI, die Fragen zu Skripten beantwortet und Lernkarten erstellt.</p>
+          <p class="tech">Ollama · RAG</p>
+        </article>
+      </div>
+
+      <h2>Auf GitHub</h2>
+      <p id="repo-status">Projekte werden geladen …</p>
+      <div class="grid" id="repo-list"></div>
+    </section>
+
+    <section id="werdegang" class="columns">
+      <div>
+        <h2>Werdegang</h2>
+        <h3>Werkstudent Software Development · GISA GmbH</h3>
+        <p>10/2023 – 04/2024 · Adressverwaltung mit Spring Boot, React, Docker und PostgreSQL</p>
+        <h3>Werkstudent Fachberatung · expert GmbH</h3>
+        <p>seit 04/2025 · Telekommunikation und PC</p>
+        <h3>Wirtschaftsinformatik · HS Merseburg</h3>
+        <p>seit 10/2026</p>
+      </div>
+      <div>
+        <h2>Kenntnisse</h2>
+        <p><strong>Grundlagen:</strong> C, Java, PHP</p>
+        <p><strong>Aus der Praxis:</strong> Spring Boot, React, Docker, PostgreSQL</p>
+        <p><strong>Sprachen:</strong> Deutsch (Muttersprache), Englisch (gut)</p>
+        <p><strong>Außerdem:</strong> Tester beim Roblox-Spiel Greenville seit 07/2023</p>
+      </div>
+    </section>
+
+    <section id="kontakt" class="columns">
+      <div>
+        <h2>Kontakt</h2>
+        <p>Du hast eine Werkstudentenstelle oder eine Frage zu einem Projekt? Schreib mir.</p>
+        <p><a href="mailto:brendelsebastian04@proton.me">brendelsebastian04@proton.me</a></p>
+      </div>
+      <form id="contact-form">
+        <label>Name <input type="text" name="name" required></label>
+        <label>E-Mail <input type="email" name="email" required></label>
+        <label>Nachricht <textarea name="message" rows="5" required></textarea></label>
+        <button type="submit" class="button primary">Nachricht senden</button>
+        <p id="form-status" role="status"></p>
+      </form>
+    </section>
+
+  </div>
+</body>
+</html>
