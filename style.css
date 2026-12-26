@@ -1,10 +1,13 @@
 /* 1. Farben an einer Stelle */
 :root {
-    --text: #16202e;
-    --muted: #48566b;
-    --accent: #1d4ed8;
-    --bg: #f7f8fa;
-    --line: #dde2ea;
+    --text: #eef0ff;
+    --muted: #b3b8d4;
+    --accent: #8b5cf6;
+    --accent-2: #22d3ee;
+    --accent-3: #f472b6;
+    --bg: #0b0d1a;
+    --line: rgba(255, 255, 255, 0.12);
+    --gradient: linear-gradient(90deg, var(--accent-2), var(--accent), var(--accent-3));
 }
 
 /* 2. Grundeinstellungen */
@@ -180,4 +183,242 @@ textarea {
     padding: 10px 12px;
     border: 1px solid #7b879a;
     border-radius: 8px;
+}
+
+/* 7. Modernes Design */
+a {
+    color: var(--accent-2);
+}
+
+.primary {
+    color: #0b0d1a;
+    border: 0;
+    background: var(--gradient);
+}
+
+.secondary {
+    color: var(--text);
+    border-color: var(--line);
+}
+
+.button {
+    transition: transform .2s, box-shadow .2s;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(139, 92, 246, .45);
+}
+
+.nav-links a {
+    color: var(--text);
+}
+
+.nav-links a:hover {
+    color: var(--accent-2);
+}
+
+.kicker,
+.typing {
+    color: var(--accent-2);
+}
+
+.typing {
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 20px;
+    min-height: 32px;
+}
+
+.cursor {
+    animation: blink 1s steps(1) infinite;
+}
+
+.gradient,
+h2 {
+    background: var(--gradient);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.gradient {
+    animation: shine 5s linear infinite alternate;
+}
+
+h2 {
+    width: fit-content;
+}
+
+.card {
+    position: relative;
+    background: rgba(255, 255, 255, .05);
+    backdrop-filter: blur(10px);
+    transition: transform .25s, border-color .25s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+}
+
+/* Lichtpunkt, der der Maus folgt */
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .25s;
+    background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgba(139, 92, 246, .22), transparent 70%);
+}
+
+.card:hover::after {
+    opacity: 1;
+}
+
+.status {
+    color: var(--accent-2);
+}
+
+.planned {
+    color: var(--accent-3);
+}
+
+input,
+textarea {
+    background: rgba(255, 255, 255, .05);
+    color: var(--text);
+    border-color: #6b7199;
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid var(--accent-2);
+}
+
+/* 8. Animierter Hintergrund */
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.background span {
+    position: absolute;
+    width: 45vmax;
+    height: 45vmax;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .28;
+    animation: float 18s ease-in-out infinite alternate;
+}
+
+.background span:nth-child(1) {
+    background: var(--accent);
+    top: -15vmax;
+    left: -10vmax;
+}
+
+.background span:nth-child(2) {
+    background: var(--accent-2);
+    top: 30%;
+    right: -20vmax;
+    animation-delay: -6s;
+}
+
+.background span:nth-child(3) {
+    background: var(--accent-3);
+    bottom: -20vmax;
+    left: 20%;
+    animation-delay: -12s;
+}
+
+/* 9. Scroll-Balken und Einblenden */
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 100%;
+    background: var(--gradient);
+    transform-origin: left;
+    transform: scaleX(0);
+    z-index: 10;
+}
+
+header>* {
+    animation: rise .8s ease both;
+}
+
+header> :nth-child(2) {
+    animation-delay: .1s;
+}
+
+header> :nth-child(3) {
+    animation-delay: .2s;
+}
+
+header> :nth-child(4) {
+    animation-delay: .3s;
+}
+
+header> :nth-child(5) {
+    animation-delay: .4s;
+}
+
+.js .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .7s, transform .7s;
+}
+
+.js .reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+}
+
+@keyframes shine {
+    to {
+        background-position: 200% center;
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes float {
+    to {
+        transform: translate(8vmax, 6vmax) scale(1.15);
+    }
+}
+
+/* Wer weniger Bewegung eingestellt hat, bekommt eine ruhige Seite */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+    }
 }

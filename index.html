@@ -8,6 +8,8 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="background" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="container">
 
     <nav>
@@ -21,7 +23,8 @@
 
     <header>
       <p class="kicker">Wirtschaftsinformatik · HS Merseburg</p>
-      <h1>Ich verbinde Prozesse mit Software, die sie einfacher macht.</h1>
+      <h1>Ich verbinde Prozesse mit Software, die sie <span class="gradient">einfacher macht.</span></h1>
+      <p class="typing" aria-label="Webentwicklung, APIs, Automatisierung, KI">&gt; <span id="typed" aria-hidden="true">Webentwicklung</span><span class="cursor" aria-hidden="true">|</span></p>
       <p class="intro">Student im 3. Semester mit Interesse an Webentwicklung, Schnittstellen, Automatisierung und KI.</p>
       <div class="buttons">
         <a class="button primary" href="#projekte">Projekte ansehen</a>
@@ -29,7 +32,7 @@
       </div>
     </header>
 
-    <section id="projekte">
+    <section id="projekte" class="reveal">
       <h2>Projekte</h2>
       <div class="grid">
         <article class="card">
@@ -57,7 +60,7 @@
       <div class="grid" id="repo-list"></div>
     </section>
 
-    <section id="werdegang" class="columns">
+    <section id="werdegang" class="columns reveal">
       <div>
         <h2>Werdegang</h2>
         <h3>Werkstudent Software Development · GISA GmbH</h3>
@@ -76,11 +79,11 @@
       </div>
     </section>
 
-    <section id="kontakt" class="columns">
+    <section id="kontakt" class="columns reveal">
       <div>
         <h2>Kontakt</h2>
         <p>Du hast eine Werkstudentenstelle oder eine Frage zu einem Projekt? Schreib mir.</p>
-        <p><a href="mailto:brendelsebastian04@proton.me">brendelsebastian04@proton.me</a></p>
+        <p><a href="https://github.com/AirwavesProgrammer">Mein GitHub-Profil</a></p>
       </div>
       <form id="contact-form">
         <label>Name <input type="text" name="name" required></label>
