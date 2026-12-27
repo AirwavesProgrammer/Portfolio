@@ -249,11 +249,6 @@ section {
     transition: background-color .3s, border-color .3s, color .3s, transform .3s var(--ease);
 }
 
-.node.diamond {
-    border-radius: 999px;
-}
-
-.on>.node,
 .node.on {
     background: #5eead4;
     border-color: #5eead4;
@@ -280,28 +275,8 @@ section {
     opacity: 0;
 }
 
-.wire.on::after,
-.branch.on .wire::after {
+.wire.on::after {
     animation: packet .5s linear;
-}
-
-.split {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    width: 100%;
-}
-
-.branch {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    transition: opacity .3s;
-}
-
-.flow[data-route="high"] [data-branch="normal"],
-.flow[data-route="normal"] [data-branch="high"] {
-    opacity: .35;
 }
 
 .flow-status {
