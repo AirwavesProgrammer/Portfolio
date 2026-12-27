@@ -14,30 +14,28 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, lessMotion ? 0
 // ===== Workflow im Kopfbereich =====
 const flow = document.querySelector("#flow");
 const flowStatus = flow.querySelector(".flow-status");
-const flowButtons = flow.querySelectorAll(".choices button");
+const runButton = flow.querySelector("#run");
 
-async function runFlow(route) {
-  flowButtons.forEach((button) => (button.disabled = true));
+async function runFlow() {
+  runButton.disabled = true;
   flow.querySelectorAll(".on").forEach((element) => element.classList.remove("on"));
-  flow.dataset.route = route;
-  const branch = flow.querySelector(`[data-branch="${route}"]`);
   const steps = [
-    [flow.querySelector('[data-step="in"]'), "Anfrage kommt an."],
-    [flow.querySelector('[data-wire="1"]')],
-    [flow.querySelector('[data-step="clean"]'), "Name, Anliegen und Nachricht werden übernommen."],
-    [flow.querySelector('[data-wire="2"]')],
-    [flow.querySelector('[data-step="if"]'), "Ist es eine Jobanfrage?"],
-    [branch, route === "high" ? "Ja, also Priorität hoch." : "Nein, also Priorität normal."],
-    [flow.querySelector('[data-step="save"]'), "Gespeichert. Das war eine Simulation."]
+    ['[data-step="in"]', "Anfrage kommt an."],
+    ['[data-wire="1"]'],
+    ['[data-step="clean"]', "Name, E-Mail, Anliegen und Nachricht werden übernommen."],
+    ['[data-wire="2"]'],
+    ['[data-step="ai"]', "Die lokale KI schreibt eine kurze Zusammenfassung."],
+    ['[data-wire="3"]'],
+    ['[data-step="save"]', "Gespeichert. Das war eine Simulation."]
   ];
-  for (const [element, text] of steps) {
-    element.classList.add("on");
+  for (const [selector, text] of steps) {
+    flow.querySelector(selector).classList.add("on");
     if (text) flowStatus.textContent = text;
     await wait(text ? 800 : 450);
   }
-  flowButtons.forEach((button) => (button.disabled = false));
+  runButton.disabled = false;
 }
-flowButtons.forEach((button) => button.addEventListener("click", () => runFlow(button.dataset.route)));
+runButton.addEventListener("click", runFlow);
 
 // ===== Kontaktformular =====
 const form = document.querySelector("#contact-form");
@@ -49,10 +47,41 @@ const counter = document.querySelector("#counter");
 const fields = ["name", "email", "message"].map((id) => document.getElementById(id));
 form.noValidate = true; // eigene Fehlermeldungen statt Browser-Blasen
 
+// ===== Spam-Bremse =====
+// Bremst Menschen und einfache Skripte im Browser. Wer direkt an Formspree
+// sendet, umgeht sie; dagegen schützen die Filter und Limits von Formspree.
+const PAUSE_MS = 60 * 1000;
+const MAX_PER_HOUR = 3;
+let sentTimes = [];
+
+function recentSends() {
+  try {
+    const stored = JSON.parse(localStorage.getItem("sentTimes"));
+    if (Array.isArray(stored)) sentTimes = stored;
+  } catch { /* Speicher gesperrt: Liste im Arbeitsspeicher nutzen */ }
+  return sentTimes.filter((time) => Date.now() - time < 60 * 60 * 1000);
+}
+
+function rememberSend() {
+  sentTimes = [...recentSends(), Date.now()];
+  try {
+    localStorage.setItem("sentTimes", JSON.stringify(sentTimes));
+  } catch { /* siehe oben */ }
+}
+
+function limitMessage() {
+  const sent = recentSends();
+  if (sent.length >= MAX_PER_HOUR) return "Du hast schon mehrere Nachrichten gesendet. Bitte versuch es in einer Stunde erneut.";
+  if (sent.length && Date.now() - sent.at(-1) < PAUSE_MS) return "Bitte warte eine Minute, bevor du die nächste Nachricht sendest.";
+  return "";
+}
+
 function check(input) {
   let error = "";
   if (!input.value.trim()) {
     error = { name: "Bitte gib deinen Namen ein.", email: "Bitte gib deine E-Mail-Adresse ein.", message: "Bitte schreib eine Nachricht." }[input.id];
+  } else if (input.id === "message" && input.value.trim().length < 10) {
+    error = "Bitte schreib mindestens 10 Zeichen.";
   } else if (input.type === "email" && !input.validity.valid) {
     error = "Die Adresse ist unvollständig, z. B. name@firma.de.";
   }
@@ -83,6 +112,12 @@ form.addEventListener("submit", async (event) => {
   const invalid = fields.filter((input) => !check(input));
   if (invalid.length) return invalid[0].focus();
 
+  const limit = limitMessage();
+  if (limit) {
+    formStatus.textContent = limit;
+    return;
+  }
+
   setSending(true);
   try {
     const response = await fetch(FORM_ENDPOINT, {
@@ -91,13 +126,16 @@ form.addEventListener("submit", async (event) => {
       headers: { Accept: "application/json" }
     });
     if (!response.ok) throw new Error(`Status ${response.status}`);
+    rememberSend();
     form.reset();
     form.hidden = true;
     success.hidden = false;
     success.querySelector("h3").focus();
   } catch (error) {
     console.error(error);
-    formStatus.textContent = "Die Nachricht wurde nicht gesendet. Deine Eingaben sind noch da, versuch es in einem Moment erneut.";
+    formStatus.textContent = error.message === "Status 429"
+      ? "Gerade kommen zu viele Anfragen an. Deine Eingaben sind noch da, versuch es in ein paar Minuten erneut."
+      : "Die Nachricht wurde nicht gesendet. Deine Eingaben sind noch da, versuch es in einem Moment erneut.";
   } finally {
     setSending(false);
   }
@@ -132,7 +170,8 @@ async function loadRepos() {
       const card = createElement("article", "", "card spot");
       const title = createElement("h3", "");
       const link = createElement("a", repo.name);
-      link.href = repo.html_url;
+      // Nur echte GitHub-Links zulassen (kein "javascript:" o. Ä.)
+      if (String(repo.html_url).startsWith("https://github.com/")) link.href = repo.html_url;
       title.append(link);
       card.append(title, createElement("p", repo.description ?? "Code ansehen auf GitHub."));
       if (repo.language) {
@@ -181,4 +220,4 @@ if ("IntersectionObserver" in window) {
 }
 
 // Workflow einmal automatisch zeigen
-if (!lessMotion) setTimeout(() => flow.dataset.route || runFlow("high"), 1200);
+if (!lessMotion) setTimeout(() => flow.querySelector(".on") || runFlow(), 1200);
