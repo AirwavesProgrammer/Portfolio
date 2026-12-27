@@ -10,14 +10,39 @@
   <title>Impressum · Sebastian Brendel</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <main class="container">
-    <p><a href="index.html">← Zurück zur Startseite</a></p>
-    <h1>Impressum</h1>
-    <h2>Angaben gemäß § 5 DDG</h2>
-    <p>Sebastian Brendel<br>Am Beuditzer Weg 249<br>06184 Kabelsketal</p>
-    <h2>Kontakt</h2>
-    <p>E-Mail: sebastianbrendel@outlook.com</p>
+<body class="legal">
+  <nav class="topbar">
+    <div class="container bar">
+      <a class="logo" href="index.html">Sebastian Brendel</a>
+      <div class="nav-links">
+        <a href="impressum.html" class="active" aria-current="page">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="legal-head">
+    <div class="container">
+      <h1>Impressum</h1>
+      <p>Wer hinter dieser Seite steht und wie du mich erreichst.</p>
+    </div>
+  </header>
+
+  <main class="container imprint">
+    <section class="sheet">
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <address>Sebastian Brendel<br>Am Beuditzer Weg 249<br><mark>[PLZ ORT]</mark></address>
+    </section>
+    <section class="sheet">
+      <h2>Kontakt</h2>
+      <p>E-Mail: <mark>[KONTAKT-E-MAIL]</mark></p>
+      <p><a class="button ghost" href="index.html#kontakt">Zum Kontaktformular</a></p>
+    </section>
   </main>
+
+  <footer class="container">
+    <a href="index.html">Zur Startseite</a>
+    <a href="datenschutz.html">Datenschutz</a>
+  </footer>
 </body>
 </html>
