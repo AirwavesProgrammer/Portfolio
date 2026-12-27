@@ -2,6 +2,10 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
+  <!-- Schutz vor eingeschleustem Code (XSS): nur diese Quellen sind erlaubt -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.github.com https://formspree.io http://localhost:5678; form-action https://formspree.io; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portfolio Sebastian Brendel</title>
   <meta name="description" content="Wirtschaftsinformatik-Student mit Fokus auf Webentwicklung, Schnittstellen und Automatisierung.">
@@ -31,20 +35,16 @@
     </div>
 
     <figure class="flow" id="flow">
-      <figcaption>So sortiert mein n8n-Workflow eine Anfrage. Probier es aus:</figcaption>
+      <figcaption>So verarbeitet mein lokaler n8n-Workflow eine Testanfrage. Probier es aus:</figcaption>
       <div class="choices">
-        <button type="button" data-route="high">Jobanfrage senden</button>
-        <button type="button" data-route="normal">Frage senden</button>
+        <button type="button" id="run">Testanfrage senden</button>
       </div>
       <div class="node" data-step="in">Formular</div>
       <div class="wire" data-wire="1"></div>
       <div class="node" data-step="clean">Daten aufräumen</div>
       <div class="wire" data-wire="2"></div>
-      <div class="node diamond" data-step="if">Jobanfrage?</div>
-      <div class="split">
-        <div class="branch" data-branch="high"><div class="wire"></div><div class="node">Ja: Priorität hoch</div><div class="wire"></div></div>
-        <div class="branch" data-branch="normal"><div class="wire"></div><div class="node">Nein: normal</div><div class="wire"></div></div>
-      </div>
+      <div class="node" data-step="ai">KI fasst zusammen</div>
+      <div class="wire" data-wire="3"></div>
       <div class="node" data-step="save">In Tabelle speichern</div>
       <p class="flow-status" role="status">Bereit.</p>
     </figure>
@@ -57,9 +57,9 @@
         <div>
           <p class="state">In Arbeit</p>
           <h3>Portfolio mit Automatisierung</h3>
-          <p>Diese Seite lädt meine Projekte über die GitHub-API. Anfragen verarbeite ich testweise in einem lokalen n8n-Workflow, der sie nach Anliegen sortiert und speichert.</p>
+          <p>Diese Seite lädt meine Projekte über die GitHub-API. Anfragen verarbeite ich testweise in einem lokalen n8n-Workflow, in dem eine lokale KI sie zusammenfasst, bevor sie gespeichert werden.</p>
         </div>
-        <ul class="tags"><li>JavaScript</li><li>GitHub-API</li><li>n8n</li><li>Docker</li></ul>
+        <ul class="tags"><li>JavaScript</li><li>GitHub-API</li><li>n8n</li><li>Ollama</li><li>Docker</li></ul>
       </article>
       <div class="pair">
         <article class="card spot">
@@ -114,7 +114,7 @@
         </div>
 
         <div class="form-card">
-          <form id="contact-form">
+          <form id="contact-form" method="post" action="https://formspree.io/f/xeakvrow">
             <input type="hidden" name="_subject" value="Neue Anfrage über dein Portfolio">
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="trap" aria-hidden="true">
 
@@ -128,12 +128,12 @@
             </fieldset>
 
             <div class="row">
-              <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><small id="name-error"></small></div>
-              <div class="field"><label for="email">E-Mail</label><input id="email" type="email" name="email" autocomplete="email" required aria-describedby="email-error"><small id="email-error"></small></div>
+              <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="80" required aria-describedby="name-error"><small id="name-error"></small></div>
+              <div class="field"><label for="email">E-Mail</label><input id="email" type="email" name="email" autocomplete="email" maxlength="254" required aria-describedby="email-error"><small id="email-error"></small></div>
             </div>
             <div class="field">
               <label for="message">Nachricht</label>
-              <textarea id="message" name="message" rows="5" maxlength="1000" required aria-describedby="message-error"></textarea>
+              <textarea id="message" name="message" rows="5" minlength="10" maxlength="1000" required aria-describedby="message-error"></textarea>
               <div class="hint"><small id="message-error"></small><span id="counter">0 / 1000</span></div>
             </div>
 
