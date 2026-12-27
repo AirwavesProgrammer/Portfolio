@@ -4,96 +4,159 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portfolio Sebastian Brendel</title>
+  <meta name="description" content="Wirtschaftsinformatik-Student mit Fokus auf Webentwicklung, Schnittstellen und Automatisierung.">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="progress" aria-hidden="true"></div>
-  <div class="background" aria-hidden="true"><span></span><span></span><span></span></div>
-  <div class="container">
-
-    <nav>
-      <strong class="logo">Sebastian Brendel</strong>
+  <nav class="topbar">
+    <div class="container bar">
+      <a class="logo" href="#start">Sebastian Brendel</a>
       <div class="nav-links">
         <a href="#projekte">Projekte</a>
         <a href="#werdegang">Werdegang</a>
         <a href="#kontakt">Kontakt</a>
       </div>
-    </nav>
+    </div>
+  </nav>
 
-    <header>
-      <p class="kicker">Wirtschaftsinformatik · HS Merseburg</p>
-      <h1>Ich verbinde Prozesse mit Software, die sie <span class="gradient">einfacher macht.</span></h1>
-      <p class="typing" aria-label="Webentwicklung, APIs, Automatisierung, KI">&gt; <span id="typed" aria-hidden="true">Webentwicklung</span><span class="cursor" aria-hidden="true">|</span></p>
-      <p class="intro">Student im 3. Semester mit Interesse an Webentwicklung, Schnittstellen, Automatisierung und KI.</p>
+  <header id="start" class="container hero">
+    <div class="hero-text">
+      <h1>Ich bringe Abläufe zum Fließen.</h1>
+      <p class="intro">Ich studiere Wirtschaftsinformatik an der HS Merseburg und baue Webanwendungen, Schnittstellen und automatisierte Workflows.</p>
       <div class="buttons">
         <a class="button primary" href="#projekte">Projekte ansehen</a>
-        <a class="button secondary" href="#kontakt">Kontakt aufnehmen</a>
+        <a class="button ghost" href="#kontakt">Nachricht schreiben</a>
       </div>
-    </header>
+    </div>
 
-    <section id="projekte" class="reveal">
+    <figure class="flow" id="flow">
+      <figcaption>So sortiert mein n8n-Workflow eine Anfrage. Probier es aus:</figcaption>
+      <div class="choices">
+        <button type="button" data-route="high">Jobanfrage senden</button>
+        <button type="button" data-route="normal">Frage senden</button>
+      </div>
+      <div class="node" data-step="in">Formular</div>
+      <div class="wire" data-wire="1"></div>
+      <div class="node" data-step="clean">Daten aufräumen</div>
+      <div class="wire" data-wire="2"></div>
+      <div class="node diamond" data-step="if">Jobanfrage?</div>
+      <div class="split">
+        <div class="branch" data-branch="high"><div class="wire"></div><div class="node">Ja: Priorität hoch</div><div class="wire"></div></div>
+        <div class="branch" data-branch="normal"><div class="wire"></div><div class="node">Nein: normal</div><div class="wire"></div></div>
+      </div>
+      <div class="node" data-step="save">In Tabelle speichern</div>
+      <p class="flow-status" role="status">Bereit.</p>
+    </figure>
+  </header>
+
+  <main>
+    <section id="projekte" class="container">
       <h2>Projekte</h2>
-      <div class="grid">
-        <article class="card">
-          <p class="status">In Arbeit</p>
+      <article class="feature spot">
+        <div>
+          <p class="state">In Arbeit</p>
           <h3>Portfolio mit Automatisierung</h3>
-          <p>Diese Seite: Projekte aus GitHub laden, Kontaktanfragen per Workflow verarbeiten.</p>
-          <p class="tech">JavaScript · GitHub-API · n8n</p>
-        </article>
-        <article class="card">
-          <p class="status planned">Geplant</p>
+          <p>Diese Seite lädt meine Projekte über die GitHub-API. Anfragen verarbeite ich testweise in einem lokalen n8n-Workflow, der sie nach Anliegen sortiert und speichert.</p>
+        </div>
+        <ul class="tags"><li>JavaScript</li><li>GitHub-API</li><li>n8n</li><li>Docker</li></ul>
+      </article>
+      <div class="pair">
+        <article class="card spot">
+          <p class="state planned">Geplant</p>
           <h3>Bewerbungs-Tracker</h3>
           <p>Stellen, Fristen und geforderte Skills an einem Ort, mit KI-Auswertung der Anzeigen.</p>
-          <p class="tech">React · PostgreSQL · Docker</p>
+          <ul class="tags"><li>React</li><li>PostgreSQL</li></ul>
         </article>
-        <article class="card">
-          <p class="status planned">Geplant</p>
+        <article class="card spot">
+          <p class="state planned">Geplant</p>
           <h3>Vorlesungsassistent</h3>
-          <p>Lokale KI, die Fragen zu Skripten beantwortet und Lernkarten erstellt.</p>
-          <p class="tech">Ollama · RAG</p>
+          <p>Eine lokale KI, die Fragen zu Skripten beantwortet und Lernkarten erstellt.</p>
+          <ul class="tags"><li>Ollama</li><li>RAG</li></ul>
         </article>
       </div>
 
-      <h2>Auf GitHub</h2>
-      <p id="repo-status">Projekte werden geladen …</p>
-      <div class="grid" id="repo-list"></div>
+      <h3 class="sub">Auf GitHub</h3>
+      <p id="repo-status" role="status">Projekte werden geladen …</p>
+      <div class="repos" id="repo-list">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
     </section>
 
-    <section id="werdegang" class="columns reveal">
+    <section id="werdegang" class="container two">
       <div>
         <h2>Werdegang</h2>
-        <h3>Werkstudent Software Development · GISA GmbH</h3>
-        <p>10/2023 – 04/2024 · Adressverwaltung mit Spring Boot, React, Docker und PostgreSQL</p>
-        <h3>Werkstudent Fachberatung · expert GmbH</h3>
-        <p>seit 04/2025 · Telekommunikation und PC</p>
-        <h3>Wirtschaftsinformatik · HS Merseburg</h3>
-        <p>seit 10/2026</p>
+        <ol class="timeline">
+          <li><time>seit 10/2026</time><h3>Wirtschaftsinformatik</h3><p>HS Merseburg</p></li>
+          <li><time>seit 04/2025</time><h3>Werkstudent Fachberatung</h3><p>expert GmbH, Telekommunikation und PC</p></li>
+          <li><time>10/2023 – 04/2024</time><h3>Werkstudent Software Development</h3><p>GISA GmbH, Adressverwaltung mit Spring Boot, React, Docker und PostgreSQL</p></li>
+        </ol>
       </div>
       <div>
         <h2>Kenntnisse</h2>
-        <p><strong>Grundlagen:</strong> C, Java, PHP</p>
-        <p><strong>Aus der Praxis:</strong> Spring Boot, React, Docker, PostgreSQL</p>
-        <p><strong>Sprachen:</strong> Deutsch (Muttersprache), Englisch (gut)</p>
-        <p><strong>Außerdem:</strong> Tester beim Roblox-Spiel Greenville seit 07/2023</p>
+        <h3>Grundlagen</h3>
+        <ul class="tags"><li>C</li><li>Java</li><li>PHP</li></ul>
+        <h3>Aus der Praxis</h3>
+        <ul class="tags"><li>Spring Boot</li><li>React</li><li>Docker</li><li>PostgreSQL</li></ul>
+        <h3>Sprachen</h3>
+        <p>Deutsch als Muttersprache, gutes Englisch</p>
+        <h3>Außerdem</h3>
+        <p>Tester beim Roblox-Spiel Greenville seit 07/2023</p>
       </div>
     </section>
 
-    <section id="kontakt" class="columns reveal">
-      <div>
-        <h2>Kontakt</h2>
-        <p>Du hast eine Werkstudentenstelle oder eine Frage zu einem Projekt? Schreib mir.</p>
-        <p><a href="https://github.com/AirwavesProgrammer">Mein GitHub-Profil</a></p>
-      </div>
-      <form id="contact-form">
-        <label>Name <input type="text" name="name" required></label>
-        <label>E-Mail <input type="email" name="email" required></label>
-        <label>Nachricht <textarea name="message" rows="5" required></textarea></label>
-        <button type="submit" class="button primary">Nachricht senden</button>
-        <p id="form-status" role="status"></p>
-      </form>
-    </section>
+    <section id="kontakt" class="contact">
+      <div class="container two">
+        <div>
+          <h2>Schreib mir</h2>
+          <p>Du hast eine Werkstudentenstelle oder eine Frage zu einem Projekt? Ich freue mich auf deine Nachricht.</p>
+          <p><a href="https://github.com/AirwavesProgrammer">Mein GitHub-Profil</a></p>
+        </div>
 
-  </div>
+        <div class="form-card">
+          <form id="contact-form">
+            <input type="hidden" name="_subject" value="Neue Anfrage über dein Portfolio">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="trap" aria-hidden="true">
+
+            <fieldset>
+              <legend>Worum geht es?</legend>
+              <div class="chips">
+                <label><input type="radio" name="anliegen" value="Werkstudentenstelle" checked><span>Werkstudentenstelle</span></label>
+                <label><input type="radio" name="anliegen" value="Frage zu einem Projekt"><span>Frage zu einem Projekt</span></label>
+                <label><input type="radio" name="anliegen" value="Sonstiges"><span>Sonstiges</span></label>
+              </div>
+            </fieldset>
+
+            <div class="row">
+              <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><small id="name-error"></small></div>
+              <div class="field"><label for="email">E-Mail</label><input id="email" type="email" name="email" autocomplete="email" required aria-describedby="email-error"><small id="email-error"></small></div>
+            </div>
+            <div class="field">
+              <label for="message">Nachricht</label>
+              <textarea id="message" name="message" rows="5" maxlength="1000" required aria-describedby="message-error"></textarea>
+              <div class="hint"><small id="message-error"></small><span id="counter">0 / 1000</span></div>
+            </div>
+
+            <p class="privacy">Wie deine Angaben verarbeitet werden, steht im <a href="datenschutz.html">Datenschutzhinweis</a>.</p>
+            <button type="submit" class="button primary send"><span class="spinner" aria-hidden="true"></span><span class="send-label">Nachricht senden</span></button>
+            <p id="form-status" role="status"></p>
+          </form>
+
+          <div id="success" class="success" hidden>
+            <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg>
+            <h3 tabindex="-1">Nachricht gesendet</h3>
+            <p>Danke, ich melde mich bei dir.</p>
+            <button type="button" class="button ghost" id="again">Weitere Nachricht schreiben</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+    <a href="#start">Nach oben</a>
+  </footer>
 </body>
 </html>

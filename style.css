@@ -1,13 +1,14 @@
-/* 1. Farben an einer Stelle */
+/* 1. Farben und Grundwerte */
 :root {
-    --text: #eef0ff;
-    --muted: #b3b8d4;
-    --accent: #8b5cf6;
-    --accent-2: #22d3ee;
-    --accent-3: #f472b6;
-    --bg: #0b0d1a;
-    --line: rgba(255, 255, 255, 0.12);
-    --gradient: linear-gradient(90deg, var(--accent-2), var(--accent), var(--accent-3));
+    --paper: #eef4f2;
+    --card: #ffffff;
+    --ink: #0e2a33;
+    --muted: #4a626a;
+    --teal: #0f766e;
+    --coral: #c43f16;
+    --sun: #ffc857;
+    --line: #cfdedb;
+    --ease: cubic-bezier(.2, .8, .2, 1);
 }
 
 /* 2. Grundeinstellungen */
@@ -15,410 +16,758 @@
     box-sizing: border-box;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 80px;
 }
 
 body {
     margin: 0;
-    font-family: system-ui, sans-serif;
-    line-height: 1.6;
-    color: var(--text);
-    background: var(--bg);
+    font-family: "Avenir Next", Avenir, system-ui, sans-serif;
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--paper);
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 24px 24px;
 }
 
-a {
-    color: var(--accent);
+h1,
+h2,
+h3 {
+    line-height: 1.15;
+    letter-spacing: -.02em;
 }
 
 h1 {
-    font-size: clamp(32px, 6vw, 52px);
-    line-height: 1.15;
-    margin: 0;
+    font-size: clamp(40px, 6.5vw, 68px);
+    margin: 0 0 20px;
 }
 
 h2 {
-    font-size: 32px;
+    font-size: clamp(30px, 4vw, 42px);
+    margin: 0 0 28px;
+}
+
+h3 {
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+
+a {
+    color: var(--teal);
+    text-underline-offset: 3px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--coral);
+    outline-offset: 2px;
 }
 
 .container {
-    max-width: 1080px;
+    width: 100%;
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 0 24px;
+    padding-left: 24px;
+    padding-right: 24px;
 }
 
 section {
-    padding: 32px 0;
+    padding-top: 72px;
+    padding-bottom: 72px;
 }
 
-/* 3. Navigation und Kopfbereich */
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 20px 0;
+/* 3. Navigation */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(238, 244, 242, .85);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
 }
 
+.bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 24px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
 .logo {
-    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
 }
 
 .nav-links {
     display: flex;
-    gap: 24px;
+    gap: 20px;
 }
 
 .nav-links a {
-    text-decoration: none;
-}
-
-header {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    padding: 72px 0;
-    max-width: 760px;
-}
-
-header p {
-    margin: 0;
-}
-
-.kicker {
-    color: var(--accent);
-    font-weight: 600;
-}
-
-.intro {
-    font-size: 19px;
     color: var(--muted);
+    text-decoration: none;
+    padding: 4px 0;
+    background: linear-gradient(var(--coral), var(--coral)) left bottom / 0 2px no-repeat;
+    transition: background-size .35s var(--ease), color .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--ink);
+    background-size: 100% 2px;
+}
+
+/* 4. Buttons */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .2s var(--ease), box-shadow .2s var(--ease), background-color .2s;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--sun);
+}
+
+.button:active {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+.primary {
+    background: var(--ink);
+    color: #fff;
+}
+
+.ghost {
+    background: transparent;
+    color: var(--ink);
 }
 
 .buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 14px;
+    margin-top: 32px;
 }
 
-.button {
-    padding: 12px 24px;
-    border-radius: 8px;
-    font: inherit;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
+/* 5. Kopfbereich mit Workflow */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+    gap: 48px;
+    align-items: center;
+    padding-top: 72px;
+    padding-bottom: 40px;
 }
 
-.primary {
-    background: var(--accent);
+.hero-text {
+    animation: enter .9s var(--ease) both;
+}
+
+.intro {
+    font-size: 19px;
+    color: var(--muted);
+    max-width: 34em;
+}
+
+.flow {
+    margin: 0;
+    padding: 24px;
+    background: var(--ink);
     color: #fff;
-    border: 1px solid var(--accent);
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: enter .9s .15s var(--ease) both;
 }
 
-.secondary {
-    color: var(--text);
-    border: 1px solid var(--text);
+.flow figcaption {
+    font-size: 15px;
+    text-align: center;
+    color: #cbe0dd;
 }
 
-/* 4. Projektkarten */
-.grid {
+.choices {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 14px 0 20px;
+}
+
+.choices button {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--sun);
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform .2s var(--ease);
+}
+
+.choices button:hover {
+    transform: scale(1.05);
+}
+
+.choices button:disabled {
+    opacity: .5;
+    cursor: wait;
+    transform: none;
+}
+
+.node {
+    border: 2px solid #3d6670;
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color .3s, border-color .3s, color .3s, transform .3s var(--ease);
+}
+
+.node.diamond {
+    border-radius: 999px;
+}
+
+.on>.node,
+.node.on {
+    background: #5eead4;
+    border-color: #5eead4;
+    color: var(--ink);
+    transform: scale(1.05);
+}
+
+.wire {
+    position: relative;
+    width: 2px;
+    height: 22px;
+    background: #3d6670;
+}
+
+.wire::after {
+    content: "";
+    position: absolute;
+    left: -3px;
+    top: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sun);
+    opacity: 0;
+}
+
+.wire.on::after,
+.branch.on .wire::after {
+    animation: packet .5s linear;
+}
+
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+}
+
+.branch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: opacity .3s;
+}
+
+.flow[data-route="high"] [data-branch="normal"],
+.flow[data-route="normal"] [data-branch="high"] {
+    opacity: .35;
+}
+
+.flow-status {
+    margin: 16px 0 0;
+    min-height: 3.2em;
+    font-size: 14px;
+    text-align: center;
+    color: #cbe0dd;
+}
+
+/* 6. Projekte */
+.spot {
+    position: relative;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+    transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+
+.spot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .3s;
+    background: radial-gradient(280px circle at var(--x, 50%) var(--y, 50%), rgba(255, 200, 87, .25), transparent 70%);
+}
+
+.spot:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -20px rgba(14, 42, 51, .45);
+}
+
+.spot:hover::after {
+    opacity: 1;
+}
+
+.feature {
+    border-radius: 28px;
+    padding: 36px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    align-items: end;
+    border-left: 10px solid var(--coral);
+}
+
+.feature h3 {
+    font-size: 28px;
+}
+
+.feature .tags {
+    justify-content: flex-end;
+}
+
+.pair {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 20px;
+    margin-top: 20px;
 }
 
 .card {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 24px;
-    overflow-wrap: anywhere;
+    border-radius: 18px;
+    padding: 26px;
 }
 
-.status {
-    color: var(--accent);
-    font-weight: 600;
+.state {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 8px;
     font-size: 14px;
+    font-weight: 600;
+    color: var(--coral);
+}
+
+.state::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: currentColor;
 }
 
 .planned {
-    color: #596579;
+    color: var(--muted);
 }
 
-.tech {
-    color: var(--muted);
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+}
+
+.tags li {
+    padding: 3px 12px;
+    border-radius: 8px;
+    background: #e0ecea;
     font-size: 14px;
 }
 
-/* 5. Zwei Spalten, auf dem Handy untereinander */
-.columns {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 48px;
+.sub {
+    margin-top: 48px;
 }
 
-.columns>* {
-    flex: 1 1 320px;
+.repos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
 }
 
-/* 6. Formular */
+.repos .card {
+    overflow-wrap: anywhere;
+}
+
+.skeleton {
+    height: 140px;
+    border-radius: 18px;
+    background: linear-gradient(100deg, #dfeae8 30%, #f7fbfa 50%, #dfeae8 70%) 0 0 / 300% 100%;
+    animation: shimmer 1.4s linear infinite;
+}
+
+/* 7. Werdegang und Kenntnisse */
+.two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px;
+    align-items: start;
+}
+
+.two h3 {
+    margin-top: 18px;
+}
+
+.timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 28px;
+    position: relative;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: var(--teal);
+    transform-origin: top;
+    transition: transform 1.4s var(--ease);
+}
+
+.js .timeline:not(.visible)::before {
+    transform: scaleY(0);
+}
+
+.timeline li {
+    position: relative;
+    margin-bottom: 28px;
+}
+
+.timeline li::before {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 3px solid var(--teal);
+}
+
+.timeline h3 {
+    margin: 0;
+}
+
+.timeline p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.timeline time {
+    font-size: 14px;
+    color: var(--teal);
+    font-weight: 600;
+}
+
+/* 8. Kontakt */
+.contact {
+    background: var(--ink);
+    color: #fff;
+}
+
+.contact a {
+    color: #5eead4;
+}
+
+.form-card {
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 24px;
+    padding: 28px;
+}
+
+.form-card a {
+    color: var(--teal);
+}
+
 form {
     display: flex;
     flex-direction: column;
     gap: 16px;
 }
 
-label {
+.trap {
+    display: none;
+}
+
+fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+
+legend,
+.field label {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chips label {
+    position: relative;
+    cursor: pointer;
+}
+
+.chips input {
+    position: absolute;
+    opacity: 0;
+}
+
+.chips span {
+    display: block;
+    padding: 9px 16px;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    font-size: 14px;
+    transition: background-color .25s, color .25s, border-color .25s;
+}
+
+.chips label:hover span {
+    border-color: var(--teal);
+}
+
+.chips input:checked+span {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+}
+
+.chips input:focus-visible+span {
+    outline: 3px solid var(--coral);
+    outline-offset: 2px;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.field {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    font-weight: 600;
 }
 
-input,
+input:not([type="radio"]),
 textarea {
+    width: 100%;
     font: inherit;
-    padding: 10px 12px;
-    border: 1px solid #7b879a;
-    border-radius: 8px;
+    color: var(--ink);
+    background: #f6faf9;
+    padding: 11px 14px;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    transition: border-color .2s, box-shadow .2s, background-color .2s;
 }
 
-/* 7. Modernes Design */
-a {
-    color: var(--accent-2);
-}
-
-.primary {
-    color: #0b0d1a;
-    border: 0;
-    background: var(--gradient);
-}
-
-.secondary {
-    color: var(--text);
-    border-color: var(--line);
-}
-
-.button {
-    transition: transform .2s, box-shadow .2s;
-}
-
-.button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(139, 92, 246, .45);
-}
-
-.nav-links a {
-    color: var(--text);
-}
-
-.nav-links a:hover {
-    color: var(--accent-2);
-}
-
-.kicker,
-.typing {
-    color: var(--accent-2);
-}
-
-.typing {
-    font-family: ui-monospace, Menlo, monospace;
-    font-size: 20px;
-    min-height: 32px;
-}
-
-.cursor {
-    animation: blink 1s steps(1) infinite;
-}
-
-.gradient,
-h2 {
-    background: var(--gradient);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-.gradient {
-    animation: shine 5s linear infinite alternate;
-}
-
-h2 {
-    width: fit-content;
-}
-
-.card {
-    position: relative;
-    background: rgba(255, 255, 255, .05);
-    backdrop-filter: blur(10px);
-    transition: transform .25s, border-color .25s;
-}
-
-.card:hover {
-    transform: translateY(-8px);
-    border-color: var(--accent);
-}
-
-/* Lichtpunkt, der der Maus folgt */
-.card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity .25s;
-    background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgba(139, 92, 246, .22), transparent 70%);
-}
-
-.card:hover::after {
-    opacity: 1;
-}
-
-.status {
-    color: var(--accent-2);
-}
-
-.planned {
-    color: var(--accent-3);
-}
-
-input,
 textarea {
-    background: rgba(255, 255, 255, .05);
-    color: var(--text);
-    border-color: #6b7199;
+    resize: vertical;
 }
 
 input:focus,
 textarea:focus {
-    outline: 2px solid var(--accent-2);
+    border-color: var(--teal);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(15, 118, 110, .15);
 }
 
-/* 8. Animierter Hintergrund */
-.background {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    z-index: -1;
+.field.invalid input,
+.field.invalid textarea {
+    border-color: var(--coral);
 }
 
-.background span {
-    position: absolute;
-    width: 45vmax;
-    height: 45vmax;
+.field.valid input,
+.field.valid textarea {
+    border-color: var(--teal);
+}
+
+.field small {
+    color: var(--coral);
+    min-height: 1.4em;
+    font-size: 13px;
+}
+
+.hint {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.privacy {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.spinner {
+    display: none;
+    width: 18px;
+    height: 18px;
+    border: 3px solid rgba(255, 255, 255, .35);
+    border-top-color: #fff;
     border-radius: 50%;
-    filter: blur(90px);
-    opacity: .28;
-    animation: float 18s ease-in-out infinite alternate;
+    animation: spin .7s linear infinite;
 }
 
-.background span:nth-child(1) {
-    background: var(--accent);
-    top: -15vmax;
-    left: -10vmax;
+.sending .spinner {
+    display: block;
 }
 
-.background span:nth-child(2) {
-    background: var(--accent-2);
-    top: 30%;
-    right: -20vmax;
-    animation-delay: -6s;
+#form-status {
+    margin: 0;
+    color: var(--coral);
 }
 
-.background span:nth-child(3) {
-    background: var(--accent-3);
-    bottom: -20vmax;
-    left: 20%;
-    animation-delay: -12s;
+.success {
+    text-align: center;
+    padding: 40px 0;
+    animation: enter .5s var(--ease) both;
 }
 
-/* 9. Scroll-Balken und Einblenden */
-.progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 4px;
-    width: 100%;
-    background: var(--gradient);
-    transform-origin: left;
-    transform: scaleX(0);
-    z-index: 10;
+.success svg {
+    width: 84px;
+    fill: none;
+    stroke: var(--teal);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 160;
+    animation: draw 1s var(--ease) both;
 }
 
-header>* {
-    animation: rise .8s ease both;
+/* 9. Fußzeile und Unterseiten */
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding-top: 28px;
+    padding-bottom: 28px;
 }
 
-header> :nth-child(2) {
-    animation-delay: .1s;
+main.container {
+    padding-top: 48px;
+    padding-bottom: 48px;
+    max-width: 760px;
 }
 
-header> :nth-child(3) {
-    animation-delay: .2s;
+/* 10. Handy */
+@media (max-width: 820px) {
+
+    .hero,
+    .two,
+    .feature {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .feature .tags {
+        justify-content: flex-start;
+    }
+
+    .feature {
+        padding: 24px;
+    }
+
+    section,
+    .hero {
+        padding-top: 48px;
+    }
 }
 
-header> :nth-child(4) {
-    animation-delay: .3s;
-}
-
-header> :nth-child(5) {
-    animation-delay: .4s;
-}
-
-.js .reveal {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity .7s, transform .7s;
-}
-
-.js .reveal.visible {
-    opacity: 1;
-    transform: none;
-}
-
-@keyframes rise {
+/* 11. Bewegung */
+@keyframes enter {
     from {
         opacity: 0;
-        transform: translateY(24px);
+        transform: translateY(20px);
     }
 }
 
-@keyframes shine {
+@keyframes packet {
+    0% {
+        top: 0;
+        opacity: 1;
+    }
+
+    100% {
+        top: calc(100% - 8px);
+        opacity: 1;
+    }
+}
+
+@keyframes shimmer {
+    from {
+        background-position: 100% 0;
+    }
+
     to {
-        background-position: 200% center;
+        background-position: -50% 0;
     }
 }
 
-@keyframes blink {
-    50% {
-        opacity: 0;
-    }
-}
-
-@keyframes float {
+@keyframes spin {
     to {
-        transform: translate(8vmax, 6vmax) scale(1.15);
+        transform: rotate(360deg);
     }
 }
 
-/* Wer weniger Bewegung eingestellt hat, bekommt eine ruhige Seite */
+@keyframes draw {
+    from {
+        stroke-dashoffset: 160;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
     }
 
     *,
+    *::before,
     *::after {
         animation: none !important;
         transition: none !important;
-    }
-
-    .js .reveal {
-        opacity: 1;
-        transform: none;
     }
 }
